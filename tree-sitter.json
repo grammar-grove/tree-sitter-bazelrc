@@ -1,0 +1,28 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "bazelrc",
+      "camelcase": "Bazelrc",
+      "title": "bazelrc",
+      "scope": "source.bazelrc",
+      "highlights": "queries/highlights.scm",
+      "file-types": ["bazelrc"],
+      "injection-regex": "^bazelrc$",
+      "path": "."
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "bazelrc grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Ezekiel Warren"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-bazelrc"
+    }
+  }
+}

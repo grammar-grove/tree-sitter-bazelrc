@@ -1,0 +1,104 @@
+=================
+Commands
+=================
+
+startup --max_idle_secs=600
+build -c opt
+test:ci-linux_x86_64.opt --test_output=errors
+common
+
+---
+
+(source_file
+  (command
+    (command_name)
+    (option))
+  (command
+    (command_name)
+    (option)
+    (option))
+  (command
+    (command_name)
+    (config_name)
+    (option))
+  (command
+    (command_name)))
+
+=================
+Comments
+=================
+
+# Sanitizers
+build:asan --copt=-fsanitize=address # slower
+  # indented, and continued \
+on the next line
+
+---
+
+(source_file
+  (comment)
+  (command
+    (command_name)
+    (config_name)
+    (option))
+  (comment)
+  (comment))
+
+=================
+Quotes and escapes
+=================
+
+build --copt="-DGREETING=hello # world" --define=name='a b' --x=a\ b
+
+---
+
+(source_file
+  (command
+    (command_name)
+    (option)
+    (option)
+    (option)))
+
+=================
+Continued lines and stray spaces
+=================
+
+  build:release  --strip=always   \
+    --stamp 
+
+---
+
+(source_file
+  (command
+    (command_name)
+    (config_name)
+    (option)
+    (option)))
+
+=================
+Imports
+=================
+
+import %workspace%/ci.bazelrc
+try-import "%workspace%/user settings.bazelrc" # optional
+
+---
+
+(source_file
+  (import
+    (import_path))
+  (try_import
+    (import_path))
+  (comment))
+
+=================
+Last line without a newline
+=================
+
+build --config=release
+---
+
+(source_file
+  (command
+    (command_name)
+    (option)))

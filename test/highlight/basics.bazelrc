@@ -1,0 +1,8 @@
+# options
+build:asan --copt=-g
+# <- keyword
+#     ^ function
+#          ^ property
+import a.bazelrc
+# <- keyword
+#      ^ string
